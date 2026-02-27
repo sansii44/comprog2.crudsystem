@@ -1,0 +1,68 @@
+#1. Create empty list para sa users
+users = []
+
+while True:
+    # 2. Display menu
+    print("\nUser Management System ")
+    print("1. Show Users")
+    print("2. Add User")
+    print("3. Update User")
+    print("4. Delete User")
+    print("5. Exit")
+    
+    choice = input("Enter your choice (1-5): ")
+
+    if choice == "1":
+        # Show Users
+        print("\n--- User List ---")
+        if not users:
+            print("No users found.")
+        else:
+            for idx, user in enumerate(users, 1):
+                print(f"{idx}. {user}")
+
+    elif choice == "2":
+        # Add User
+        new_user = input("\nEnter new username: ")
+        users.append(new_user)
+        print(f"User '{new_user}' added successfully!")
+
+    elif choice == "3":
+        # Update User
+        if not users:
+            print("\nNo users to update.")
+        else:
+            try:
+                idx = int(input("\nEnter user number to update: ")) - 1  # convert to 0-index
+                if 0 <= idx < len(users):
+                    new_name = input("Enter new username: ")
+                    old_name = users[idx]
+                    users[idx] = new_name
+                    print(f"User '{old_name}' updated to '{new_name}'!")
+                else:
+                    print("Invalid user number.")
+            except ValueError:
+                print("Please enter a valid number.")
+
+    elif choice == "4":
+        # Delete User
+        if not users:
+            print("\nNo users to delete.")
+        else:
+            try:
+                idx = int(input("\nEnter user number to delete: ")) - 1
+                if 0 <= idx < len(users):
+                    deleted_user = users.pop(idx)
+                    print(f"User '{deleted_user}' deleted successfully!")
+                else:
+                    print("Invalid user number.")
+            except ValueError:
+                print("Please enter a valid number.")
+
+    elif choice == "5":
+        # Exit
+        print("\nThank you for using the system. Goodbye!")
+        break
+
+    else:
+        print("\nInvalid choice! Please enter a number between 1 and 5.")
